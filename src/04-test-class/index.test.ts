@@ -5,6 +5,8 @@ import {
   TransferFailedError,
 } from '.';
 
+import lodash from 'lodash';
+
 afterEach(() => {
   jest.restoreAllMocks();
 });
@@ -12,6 +14,7 @@ afterEach(() => {
 describe('BankAccount', () => {
   test('should create account with initial balance', () => {
     const account = getBankAccount(10000);
+
     expect(account.getBalance()).toBe(10000);
   });
 
@@ -65,8 +68,13 @@ describe('BankAccount', () => {
 
   test('fetchBalance should return number in case if request did not failed', async () => {
     const account = getBankAccount(10000);
+    const randomSpy = jest
+      .spyOn(lodash, 'random')
+      .mockImplementationOnce(() => 50) // for balance
+      .mockImplementationOnce(() => 1); // for requestFailed
     const balance = await account.fetchBalance();
-    expect(typeof balance === 'number' || balance === null).toBe(true);
+    expect(typeof balance).toBe('number');
+    randomSpy.mockRestore();
   });
 
   test('synchronizeBalance should set new balance if fetchBalance returned number', async () => {

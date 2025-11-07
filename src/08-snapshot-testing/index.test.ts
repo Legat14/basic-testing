@@ -4,7 +4,6 @@ describe('generateLinkedList', () => {
   // Check match by expect(...).toStrictEqual(...)
   test('should generate linked list from values 1', () => {
     const data = [1, 2, 3, 4];
-
     const expectedResult = {
       value: 1,
       next: {
@@ -21,7 +20,6 @@ describe('generateLinkedList', () => {
         },
       },
     };
-
     expect(generateLinkedList(data)).toStrictEqual(expectedResult);
   });
 
@@ -29,7 +27,6 @@ describe('generateLinkedList', () => {
   test('should generate linked list from values 2', () => {
     const data = [5, 6, 7, 8];
     const linkedList = generateLinkedList(data);
-
     expect(linkedList).toMatchSnapshot();
   });
 });
